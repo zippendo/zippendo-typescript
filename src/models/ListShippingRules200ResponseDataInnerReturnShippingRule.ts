@@ -31,6 +31,12 @@ export interface ListShippingRules200ResponseDataInnerReturnShippingRule {
      * @memberof ListShippingRules200ResponseDataInnerReturnShippingRule
      */
     name: string;
+    /**
+     * Return shipping rule's internal name
+     * @type {string}
+     * @memberof ListShippingRules200ResponseDataInnerReturnShippingRule
+     */
+    internalName: string | null;
 }
 
 /**
@@ -39,6 +45,7 @@ export interface ListShippingRules200ResponseDataInnerReturnShippingRule {
 export function instanceOfListShippingRules200ResponseDataInnerReturnShippingRule(value: object): value is ListShippingRules200ResponseDataInnerReturnShippingRule {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
+    if (!('internalName' in value) || value['internalName'] === undefined) return false;
     return true;
 }
 
@@ -54,6 +61,7 @@ export function ListShippingRules200ResponseDataInnerReturnShippingRuleFromJSONT
         
         'id': json['id'],
         'name': json['name'],
+        'internalName': json['internalName'],
     };
 }
 
@@ -70,6 +78,7 @@ export function ListShippingRules200ResponseDataInnerReturnShippingRuleToJSONTyp
         
         'id': value['id'],
         'name': value['name'],
+        'internalName': value['internalName'],
     };
 }
 

@@ -115,7 +115,7 @@ export interface CreateShipment201Response {
      */
     servicePointId?: string | null;
     /**
-     * Parties involved in the shipment (sender, receiver, etc.).
+     * Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in.
      * @type {Array<CreateShipment201ResponsePartiesInner>}
      * @memberof CreateShipment201Response
      */

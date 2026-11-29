@@ -279,7 +279,7 @@ async function example() {
     brandScope: own,
     // string | Filter by carrier. (optional)
     carrierId: carr_01HZX9K2QF,
-    // string | Search by rule name. (optional)
+    // string | Search by rule name or internal name. (optional)
     search: Home delivery,
   } satisfies ListShippingRulesRequest;
 
@@ -306,7 +306,7 @@ example().catch(console.error);
 | **brandId** | `string` | Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. | [Optional] [Defaults to `undefined`] |
 | **brandScope** | `own`, `shared`, `both` | How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. | [Optional] [Defaults to `undefined`] [Enum: own, shared, both] |
 | **carrierId** | `string` | Filter by carrier. | [Optional] [Defaults to `undefined`] |
-| **search** | `string` | Search by rule name. | [Optional] [Defaults to `undefined`] |
+| **search** | `string` | Search by rule name or internal name. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 

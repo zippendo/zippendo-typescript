@@ -48,6 +48,13 @@ import {
     ListShippingRules200ResponseDataInnerAdditionalParametersValueToJSON,
     ListShippingRules200ResponseDataInnerAdditionalParametersValueToJSONTyped,
 } from './ListShippingRules200ResponseDataInnerAdditionalParametersValue';
+import type { ListShippingRules200ResponseDataInnerAvailabilityInner } from './ListShippingRules200ResponseDataInnerAvailabilityInner';
+import {
+    ListShippingRules200ResponseDataInnerAvailabilityInnerFromJSON,
+    ListShippingRules200ResponseDataInnerAvailabilityInnerFromJSONTyped,
+    ListShippingRules200ResponseDataInnerAvailabilityInnerToJSON,
+    ListShippingRules200ResponseDataInnerAvailabilityInnerToJSONTyped,
+} from './ListShippingRules200ResponseDataInnerAvailabilityInner';
 import type { ListShippingRules200ResponseDataInnerTranslationsValue } from './ListShippingRules200ResponseDataInnerTranslationsValue';
 import {
     ListShippingRules200ResponseDataInnerTranslationsValueFromJSON,
@@ -82,13 +89,19 @@ export interface ListShippingRules200ResponseDataInner {
      */
     name: string;
     /**
+     * Your own label for the rule in lists and pickers. Checkout shows `name`, never this.
+     * @type {string}
+     * @memberof ListShippingRules200ResponseDataInner
+     */
+    internalName: string | null;
+    /**
      * Optional description
      * @type {string}
      * @memberof ListShippingRules200ResponseDataInner
      */
     description: string | null;
     /**
-     * Checkout name and description per language
+     * Checkout name and description per language, keyed by ISO 639-1 language code
      * @type {{ [key: string]: ListShippingRules200ResponseDataInnerTranslationsValue; }}
      * @memberof ListShippingRules200ResponseDataInner
      */
@@ -172,11 +185,17 @@ export interface ListShippingRules200ResponseDataInner {
      */
     maxOrderValue: number | null;
     /**
-     * Rule conditions (weight/price/quantity)
+     * Price tiers; the cheapest tier the cart meets prices the rate
      * @type {Array<ListShippingRules200ResponseDataInnerConditionsInner>}
      * @memberof ListShippingRules200ResponseDataInner
      */
     conditions: Array<ListShippingRules200ResponseDataInnerConditionsInner>;
+    /**
+     * Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+     * @type {Array<ListShippingRules200ResponseDataInnerAvailabilityInner>}
+     * @memberof ListShippingRules200ResponseDataInner
+     */
+    availability: Array<ListShippingRules200ResponseDataInnerAvailabilityInner>;
     /**
      * Generate proforma invoice for shipments
      * @type {boolean}
@@ -319,6 +338,7 @@ export type ListShippingRules200ResponseDataInnerAutoPrintTriggerEnum = typeof L
 export function instanceOfListShippingRules200ResponseDataInner(value: object): value is ListShippingRules200ResponseDataInner {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
+    if (!('internalName' in value) || value['internalName'] === undefined) return false;
     if (!('description' in value) || value['description'] === undefined) return false;
     if (!('translations' in value) || value['translations'] === undefined) return false;
     if (!('direction' in value) || value['direction'] === undefined) return false;
@@ -335,6 +355,7 @@ export function instanceOfListShippingRules200ResponseDataInner(value: object): 
     if (!('minOrderValue' in value) || value['minOrderValue'] === undefined) return false;
     if (!('maxOrderValue' in value) || value['maxOrderValue'] === undefined) return false;
     if (!('conditions' in value) || value['conditions'] === undefined) return false;
+    if (!('availability' in value) || value['availability'] === undefined) return false;
     if (!('generateProformaInvoice' in value) || value['generateProformaInvoice'] === undefined) return false;
     if (!('generateCommercialInvoice' in value) || value['generateCommercialInvoice'] === undefined) return false;
     if (!('generatePackingList' in value) || value['generatePackingList'] === undefined) return false;
@@ -366,6 +387,7 @@ export function ListShippingRules200ResponseDataInnerFromJSONTyped(json: any, ig
         
         'id': json['id'],
         'name': json['name'],
+        'internalName': json['internalName'],
         'description': json['description'],
         'translations': (mapValues(json['translations'], ListShippingRules200ResponseDataInnerTranslationsValueFromJSON)),
         'direction': json['direction'],
@@ -382,6 +404,7 @@ export function ListShippingRules200ResponseDataInnerFromJSONTyped(json: any, ig
         'minOrderValue': json['minOrderValue'],
         'maxOrderValue': json['maxOrderValue'],
         'conditions': ((json['conditions'] as Array<any>).map(ListShippingRules200ResponseDataInnerConditionsInnerFromJSON)),
+        'availability': ((json['availability'] as Array<any>).map(ListShippingRules200ResponseDataInnerAvailabilityInnerFromJSON)),
         'generateProformaInvoice': json['generateProformaInvoice'],
         'generateCommercialInvoice': json['generateCommercialInvoice'],
         'generatePackingList': json['generatePackingList'],
@@ -417,6 +440,7 @@ export function ListShippingRules200ResponseDataInnerToJSONTyped(value?: ListShi
         
         'id': value['id'],
         'name': value['name'],
+        'internalName': value['internalName'],
         'description': value['description'],
         'translations': (mapValues(value['translations'], ListShippingRules200ResponseDataInnerTranslationsValueToJSON)),
         'direction': value['direction'],
@@ -433,6 +457,7 @@ export function ListShippingRules200ResponseDataInnerToJSONTyped(value?: ListShi
         'minOrderValue': value['minOrderValue'],
         'maxOrderValue': value['maxOrderValue'],
         'conditions': ((value['conditions'] as Array<any>).map(ListShippingRules200ResponseDataInnerConditionsInnerToJSON)),
+        'availability': ((value['availability'] as Array<any>).map(ListShippingRules200ResponseDataInnerAvailabilityInnerToJSON)),
         'generateProformaInvoice': value['generateProformaInvoice'],
         'generateCommercialInvoice': value['generateCommercialInvoice'],
         'generatePackingList': value['generatePackingList'],

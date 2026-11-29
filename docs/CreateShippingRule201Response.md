@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `id` | string
 `name` | string
+`internalName` | string
 `description` | string
 `translations` | [{ [key: string]: ListShippingRules200ResponseDataInnerTranslationsValue; }](ListShippingRules200ResponseDataInnerTranslationsValue.md)
 `direction` | string
@@ -24,6 +25,7 @@ Name | Type
 `minOrderValue` | number
 `maxOrderValue` | number
 `conditions` | [Array&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;](ListShippingRules200ResponseDataInnerConditionsInner.md)
+`availability` | [Array&lt;ListShippingRules200ResponseDataInnerAvailabilityInner&gt;](ListShippingRules200ResponseDataInnerAvailabilityInner.md)
 `generateProformaInvoice` | boolean
 `generateCommercialInvoice` | boolean
 `generatePackingList` | boolean
@@ -48,8 +50,9 @@ import type { CreateShippingRule201Response } from '@zippendo/sdk'
 const example = {
   "id": rule_01HZX9K2QF,
   "name": Standard DK,
+  "internalName": GLS DK under 100,
   "description": Standard levering i Danmark,
-  "translations": {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"}},
+  "translations": {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"},"es":{"name":"Entrega a domicilio"}},
   "direction": outbound,
   "carrierId": carr_01HZX9K2QF,
   "productId": PNL13,
@@ -64,6 +67,7 @@ const example = {
   "minOrderValue": 0,
   "maxOrderValue": 5000,
   "conditions": [{"type":"flatRate","shippingPrice":39,"currency":"DKK"}],
+  "availability": [{"type":"products","match":"containsNone","skus":["SOFA-*"]}],
   "generateProformaInvoice": false,
   "generateCommercialInvoice": false,
   "generatePackingList": false,

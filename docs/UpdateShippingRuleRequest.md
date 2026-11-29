@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `name` | string
+`internalName` | string
 `description` | string
 `translations` | [{ [key: string]: CreateShippingRuleRequestTranslationsValue; }](CreateShippingRuleRequestTranslationsValue.md)
 `direction` | string
@@ -23,6 +24,7 @@ Name | Type
 `minOrderValue` | number
 `maxOrderValue` | number
 `conditions` | [Array&lt;CreateShippingRuleRequestConditionsInner&gt;](CreateShippingRuleRequestConditionsInner.md)
+`availability` | [Array&lt;CreateShippingRuleRequestAvailabilityInner&gt;](CreateShippingRuleRequestAvailabilityInner.md)
 `generateProformaInvoice` | boolean
 `generateCommercialInvoice` | boolean
 `generatePackingList` | boolean
@@ -43,8 +45,9 @@ import type { UpdateShippingRuleRequest } from '@zippendo/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "name": Standard DK,
+  "internalName": GLS DK under 100,
   "description": Standard levering i Danmark,
-  "translations": {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"}},
+  "translations": {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"},"es":{"name":"Entrega a domicilio"}},
   "direction": outbound,
   "carrierId": carr_01HZX9K2QF,
   "productId": PNL13,
@@ -59,6 +62,7 @@ const example = {
   "minOrderValue": 0,
   "maxOrderValue": 5000,
   "conditions": [{"type":"flatRate","shippingPrice":39,"currency":"DKK"}],
+  "availability": [{"type":"products","match":"containsNone","skus":["SOFA-*"]}],
   "generateProformaInvoice": false,
   "generateCommercialInvoice": false,
   "generatePackingList": false,

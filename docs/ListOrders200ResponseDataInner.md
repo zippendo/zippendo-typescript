@@ -15,7 +15,10 @@ Name | Type
 `subtotalAmount` | number
 `totalAmount` | number
 `currency` | string
+`destination` | [ListOrders200ResponseDataInnerDestination](ListOrders200ResponseDataInnerDestination.md)
+`shippingRule` | [ListOrders200ResponseDataInnerShippingRule](ListOrders200ResponseDataInnerShippingRule.md)
 `shipmentCount` | number
+`trackingStatus` | string
 `orderChannel` | [ListOrders200ResponseDataInnerOrderChannel](ListOrders200ResponseDataInnerOrderChannel.md)
 `createdAt` | string
 `updatedAt` | string
@@ -36,7 +39,10 @@ const example = {
   "subtotalAmount": 998,
   "totalAmount": 1047,
   "currency": DKK,
+  "destination": null,
+  "shippingRule": null,
   "shipmentCount": 1,
+  "trackingStatus": in_transit,
   "orderChannel": null,
   "createdAt": 2026-06-22T14:30:00.000Z,
   "updatedAt": 2026-06-22T14:30:00.000Z,

@@ -32,6 +32,12 @@ export interface GetOrder200ResponseShippingRule {
      */
     name: string;
     /**
+     * The rule's internal name, shown to your team instead of its checkout name.
+     * @type {string}
+     * @memberof GetOrder200ResponseShippingRule
+     */
+    internalName?: string | null;
+    /**
      * Carrier applied by the rule.
      * @type {string}
      * @memberof GetOrder200ResponseShippingRule
@@ -118,6 +124,7 @@ export function GetOrder200ResponseShippingRuleFromJSONTyped(json: any, ignoreDi
         
         'id': json['id'],
         'name': json['name'],
+        'internalName': json['internalName'] === undefined ? undefined : json['internalName'] === null ? null : json['internalName'],
         'carrierId': json['carrierId'],
         'productId': json['productId'],
         'services': json['services'],
@@ -144,6 +151,7 @@ export function GetOrder200ResponseShippingRuleToJSONTyped(value?: GetOrder200Re
         
         'id': value['id'],
         'name': value['name'],
+        'internalName': value['internalName'],
         'carrierId': value['carrierId'],
         'productId': value['productId'],
         'services': value['services'],

@@ -13,6 +13,9 @@ Name | Type
 `price` | number
 `productId` | string
 `variantId` | string
+`lengthCm` | number
+`widthCm` | number
+`heightCm` | number
 
 ## Example
 
@@ -28,6 +31,9 @@ const example = {
   "price": 29900,
   "productId": prod_01HZX9K2QF,
   "variantId": var_01HZX9K2QF,
+  "lengthCm": 40,
+  "widthCm": 30,
+  "heightCm": 10,
 } satisfies CreateShippingQuoteRequestItemsInner
 
 console.log(example)

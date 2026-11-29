@@ -124,6 +124,7 @@ export const ListApiTokens401ResponseCodeEnum = {
     ShipmentNotReadyToShip: 'SHIPMENT_NOT_READY_TO_SHIP',
     ScanPrinterNotSet: 'SCAN_PRINTER_NOT_SET',
     ShipmentServicePointRequired: 'SHIPMENT_SERVICE_POINT_REQUIRED',
+    ShipmentAddressIncomplete: 'SHIPMENT_ADDRESS_INCOMPLETE',
     ShipmentSendNotAttempted: 'SHIPMENT_SEND_NOT_ATTEMPTED',
     ParcelNotFound: 'PARCEL_NOT_FOUND',
     ParcelInvalidSplit: 'PARCEL_INVALID_SPLIT',

@@ -27,6 +27,13 @@ import {
     CreateShippingRuleRequestConditionsInnerToJSON,
     CreateShippingRuleRequestConditionsInnerToJSONTyped,
 } from './CreateShippingRuleRequestConditionsInner';
+import type { CreateShippingRuleRequestAvailabilityInner } from './CreateShippingRuleRequestAvailabilityInner';
+import {
+    CreateShippingRuleRequestAvailabilityInnerFromJSON,
+    CreateShippingRuleRequestAvailabilityInnerFromJSONTyped,
+    CreateShippingRuleRequestAvailabilityInnerToJSON,
+    CreateShippingRuleRequestAvailabilityInnerToJSONTyped,
+} from './CreateShippingRuleRequestAvailabilityInner';
 import type { CreateShippingRuleRequestTranslationsValue } from './CreateShippingRuleRequestTranslationsValue';
 import {
     CreateShippingRuleRequestTranslationsValueFromJSON,
@@ -47,6 +54,12 @@ export interface UpdateShippingRuleRequest {
      * @memberof UpdateShippingRuleRequest
      */
     name?: string;
+    /**
+     * Your own label for the rule in lists and pickers; blank clears it. Checkout shows `name`, never this.
+     * @type {string}
+     * @memberof UpdateShippingRuleRequest
+     */
+    internalName?: string | null;
     /**
      * Optional description
      * @type {string}
@@ -138,11 +151,17 @@ export interface UpdateShippingRuleRequest {
      */
     maxOrderValue?: number | null;
     /**
-     * Rule conditions (weight/price/quantity)
+     * Price tiers; the cheapest tier the cart meets prices the rate
      * @type {Array<CreateShippingRuleRequestConditionsInner>}
      * @memberof UpdateShippingRuleRequest
      */
     conditions?: Array<CreateShippingRuleRequestConditionsInner>;
+    /**
+     * Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+     * @type {Array<CreateShippingRuleRequestAvailabilityInner>}
+     * @memberof UpdateShippingRuleRequest
+     */
+    availability?: Array<CreateShippingRuleRequestAvailabilityInner>;
     /**
      * Generate proforma invoice for shipments
      * @type {boolean}
@@ -249,6 +268,7 @@ export function UpdateShippingRuleRequestFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'name': json['name'] == null ? undefined : json['name'],
+        'internalName': json['internalName'] === undefined ? undefined : json['internalName'] === null ? null : json['internalName'],
         'description': json['description'] == null ? undefined : json['description'],
         'translations': json['translations'] == null ? undefined : (mapValues(json['translations'], CreateShippingRuleRequestTranslationsValueFromJSON)),
         'direction': json['direction'] == null ? undefined : json['direction'],
@@ -265,6 +285,7 @@ export function UpdateShippingRuleRequestFromJSONTyped(json: any, ignoreDiscrimi
         'minOrderValue': json['minOrderValue'] === undefined ? undefined : json['minOrderValue'] === null ? null : json['minOrderValue'],
         'maxOrderValue': json['maxOrderValue'] === undefined ? undefined : json['maxOrderValue'] === null ? null : json['maxOrderValue'],
         'conditions': json['conditions'] == null ? undefined : ((json['conditions'] as Array<any>).map(CreateShippingRuleRequestConditionsInnerFromJSON)),
+        'availability': json['availability'] == null ? undefined : ((json['availability'] as Array<any>).map(CreateShippingRuleRequestAvailabilityInnerFromJSON)),
         'generateProformaInvoice': json['generateProformaInvoice'] == null ? undefined : json['generateProformaInvoice'],
         'generateCommercialInvoice': json['generateCommercialInvoice'] == null ? undefined : json['generateCommercialInvoice'],
         'generatePackingList': json['generatePackingList'] == null ? undefined : json['generatePackingList'],
@@ -291,6 +312,7 @@ export function UpdateShippingRuleRequestToJSONTyped(value?: UpdateShippingRuleR
     return {
         
         'name': value['name'],
+        'internalName': value['internalName'],
         'description': value['description'],
         'translations': value['translations'] == null ? undefined : (mapValues(value['translations'], CreateShippingRuleRequestTranslationsValueToJSON)),
         'direction': value['direction'],
@@ -307,6 +329,7 @@ export function UpdateShippingRuleRequestToJSONTyped(value?: UpdateShippingRuleR
         'minOrderValue': value['minOrderValue'],
         'maxOrderValue': value['maxOrderValue'],
         'conditions': value['conditions'] == null ? undefined : ((value['conditions'] as Array<any>).map(CreateShippingRuleRequestConditionsInnerToJSON)),
+        'availability': value['availability'] == null ? undefined : ((value['availability'] as Array<any>).map(CreateShippingRuleRequestAvailabilityInnerToJSON)),
         'generateProformaInvoice': value['generateProformaInvoice'],
         'generateCommercialInvoice': value['generateCommercialInvoice'],
         'generatePackingList': value['generatePackingList'],

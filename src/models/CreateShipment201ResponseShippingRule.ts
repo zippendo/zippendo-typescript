@@ -32,6 +32,12 @@ export interface CreateShipment201ResponseShippingRule {
      */
     name: string;
     /**
+     * The rule's internal name, shown to your team instead of its checkout name.
+     * @type {string}
+     * @memberof CreateShipment201ResponseShippingRule
+     */
+    internalName?: string | null;
+    /**
      * Carrier applied by the rule.
      * @type {string}
      * @memberof CreateShipment201ResponseShippingRule
@@ -118,6 +124,7 @@ export function CreateShipment201ResponseShippingRuleFromJSONTyped(json: any, ig
         
         'id': json['id'],
         'name': json['name'],
+        'internalName': json['internalName'] === undefined ? undefined : json['internalName'] === null ? null : json['internalName'],
         'carrierId': json['carrierId'],
         'productId': json['productId'],
         'services': json['services'],
@@ -144,6 +151,7 @@ export function CreateShipment201ResponseShippingRuleToJSONTyped(value?: CreateS
         
         'id': value['id'],
         'name': value['name'],
+        'internalName': value['internalName'],
         'carrierId': value['carrierId'],
         'productId': value['productId'],
         'services': value['services'],

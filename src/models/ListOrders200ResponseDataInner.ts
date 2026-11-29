@@ -20,6 +20,20 @@ import {
     ListOrders200ResponseDataInnerOrderChannelToJSON,
     ListOrders200ResponseDataInnerOrderChannelToJSONTyped,
 } from './ListOrders200ResponseDataInnerOrderChannel';
+import type { ListOrders200ResponseDataInnerShippingRule } from './ListOrders200ResponseDataInnerShippingRule';
+import {
+    ListOrders200ResponseDataInnerShippingRuleFromJSON,
+    ListOrders200ResponseDataInnerShippingRuleFromJSONTyped,
+    ListOrders200ResponseDataInnerShippingRuleToJSON,
+    ListOrders200ResponseDataInnerShippingRuleToJSONTyped,
+} from './ListOrders200ResponseDataInnerShippingRule';
+import type { ListOrders200ResponseDataInnerDestination } from './ListOrders200ResponseDataInnerDestination';
+import {
+    ListOrders200ResponseDataInnerDestinationFromJSON,
+    ListOrders200ResponseDataInnerDestinationFromJSONTyped,
+    ListOrders200ResponseDataInnerDestinationToJSON,
+    ListOrders200ResponseDataInnerDestinationToJSONTyped,
+} from './ListOrders200ResponseDataInnerDestination';
 
 /**
  * 
@@ -82,11 +96,29 @@ export interface ListOrders200ResponseDataInner {
      */
     currency?: string | null;
     /**
+     * 
+     * @type {ListOrders200ResponseDataInnerDestination}
+     * @memberof ListOrders200ResponseDataInner
+     */
+    destination: ListOrders200ResponseDataInnerDestination | null;
+    /**
+     * 
+     * @type {ListOrders200ResponseDataInnerShippingRule}
+     * @memberof ListOrders200ResponseDataInner
+     */
+    shippingRule: ListOrders200ResponseDataInnerShippingRule | null;
+    /**
      * Number of shipments created for the order.
      * @type {number}
      * @memberof ListOrders200ResponseDataInner
      */
     shipmentCount: number;
+    /**
+     * Where the order's parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status.
+     * @type {ListOrders200ResponseDataInnerTrackingStatusEnum}
+     * @memberof ListOrders200ResponseDataInner
+     */
+    trackingStatus?: ListOrders200ResponseDataInnerTrackingStatusEnum;
     /**
      * 
      * @type {ListOrders200ResponseDataInnerOrderChannel}
@@ -121,6 +153,22 @@ export const ListOrders200ResponseDataInnerStatusEnum = {
 } as const;
 export type ListOrders200ResponseDataInnerStatusEnum = typeof ListOrders200ResponseDataInnerStatusEnum[keyof typeof ListOrders200ResponseDataInnerStatusEnum];
 
+/**
+ * @export
+ */
+export const ListOrders200ResponseDataInnerTrackingStatusEnum = {
+    Created: 'created',
+    AwaitingPickup: 'awaiting_pickup',
+    PickedUp: 'picked_up',
+    InTransit: 'in_transit',
+    OutForDelivery: 'out_for_delivery',
+    ReadyForPickup: 'ready_for_pickup',
+    Delivered: 'delivered',
+    Returned: 'returned',
+    Exception: 'exception'
+} as const;
+export type ListOrders200ResponseDataInnerTrackingStatusEnum = typeof ListOrders200ResponseDataInnerTrackingStatusEnum[keyof typeof ListOrders200ResponseDataInnerTrackingStatusEnum];
+
 
 /**
  * Check if a given object implements the ListOrders200ResponseDataInner interface.
@@ -130,6 +178,8 @@ export function instanceOfListOrders200ResponseDataInner(value: object): value i
     if (!('orderNumber' in value) || value['orderNumber'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('brandId' in value) || value['brandId'] === undefined) return false;
+    if (!('destination' in value) || value['destination'] === undefined) return false;
+    if (!('shippingRule' in value) || value['shippingRule'] === undefined) return false;
     if (!('shipmentCount' in value) || value['shipmentCount'] === undefined) return false;
     if (!('orderChannel' in value) || value['orderChannel'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
@@ -156,7 +206,10 @@ export function ListOrders200ResponseDataInnerFromJSONTyped(json: any, ignoreDis
         'subtotalAmount': json['subtotalAmount'] === undefined ? undefined : json['subtotalAmount'] === null ? null : json['subtotalAmount'],
         'totalAmount': json['totalAmount'] === undefined ? undefined : json['totalAmount'] === null ? null : json['totalAmount'],
         'currency': json['currency'] === undefined ? undefined : json['currency'] === null ? null : json['currency'],
+        'destination': ListOrders200ResponseDataInnerDestinationFromJSON(json['destination']),
+        'shippingRule': ListOrders200ResponseDataInnerShippingRuleFromJSON(json['shippingRule']),
         'shipmentCount': json['shipmentCount'],
+        'trackingStatus': json['trackingStatus'] == null ? undefined : json['trackingStatus'],
         'orderChannel': ListOrders200ResponseDataInnerOrderChannelFromJSON(json['orderChannel']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
@@ -183,7 +236,10 @@ export function ListOrders200ResponseDataInnerToJSONTyped(value?: ListOrders200R
         'subtotalAmount': value['subtotalAmount'],
         'totalAmount': value['totalAmount'],
         'currency': value['currency'],
+        'destination': ListOrders200ResponseDataInnerDestinationToJSON(value['destination']),
+        'shippingRule': ListOrders200ResponseDataInnerShippingRuleToJSON(value['shippingRule']),
         'shipmentCount': value['shipmentCount'],
+        'trackingStatus': value['trackingStatus'],
         'orderChannel': ListOrders200ResponseDataInnerOrderChannelToJSON(value['orderChannel']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],

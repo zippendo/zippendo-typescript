@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `id` | string
 `name` | string
+`internalName` | string
 `carrierId` | string
 `productId` | string
 `services` | Array&lt;string&gt;
@@ -28,6 +29,7 @@ import type { GetOrder200ResponseShippingRule } from '@zippendo/sdk'
 const example = {
   "id": rule_3c4d5e6f,
   "name": Domestic standard,
+  "internalName": GLS DK under 100,
   "carrierId": car_pn_001,
   "productId": prod_mypack_home,
   "services": ["A7"],

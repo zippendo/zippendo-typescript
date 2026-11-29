@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `id` | string
 `name` | string
+`internalName` | string
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { ListShippingRules200ResponseDataInnerReturnShippingRule } from '@z
 const example = {
   "id": rule_01HZX9K2QF,
   "name": Retur DK,
+  "internalName": GLS retur DK,
 } satisfies ListShippingRules200ResponseDataInnerReturnShippingRule
 
 console.log(example)

@@ -11,8 +11,12 @@ Name | Type
 `type` | string
 `carrierSettings` | [ListShipments200ResponseDataInnerCarrierSettings](ListShipments200ResponseDataInnerCarrierSettings.md)
 `status` | string
+`trackingStatus` | string
 `brandId` | string
 `address` | [ListShipments200ResponseDataInnerAddress](ListShipments200ResponseDataInnerAddress.md)
+`origin` | [ListShipments200ResponseDataInnerOrigin](ListShipments200ResponseDataInnerOrigin.md)
+`destination` | [ListShipments200ResponseDataInnerDestination](ListShipments200ResponseDataInnerDestination.md)
+`shippingRule` | [ListShipments200ResponseDataInnerShippingRule](ListShipments200ResponseDataInnerShippingRule.md)
 `createdAt` | string
 `updatedAt` | string
 
@@ -28,8 +32,12 @@ const example = {
   "type": outbound,
   "carrierSettings": null,
   "status": pending,
+  "trackingStatus": in_transit,
   "brandId": brnd_8f3kd92ld0,
   "address": null,
+  "origin": null,
+  "destination": null,
+  "shippingRule": null,
   "createdAt": 2026-06-22T14:30:00.000Z,
   "updatedAt": 2026-06-22T14:30:00.000Z,
 } satisfies ListShipments200ResponseDataInner

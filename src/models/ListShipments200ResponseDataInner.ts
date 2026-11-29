@@ -27,6 +27,27 @@ import {
     ListShipments200ResponseDataInnerCarrierSettingsToJSON,
     ListShipments200ResponseDataInnerCarrierSettingsToJSONTyped,
 } from './ListShipments200ResponseDataInnerCarrierSettings';
+import type { ListShipments200ResponseDataInnerOrigin } from './ListShipments200ResponseDataInnerOrigin';
+import {
+    ListShipments200ResponseDataInnerOriginFromJSON,
+    ListShipments200ResponseDataInnerOriginFromJSONTyped,
+    ListShipments200ResponseDataInnerOriginToJSON,
+    ListShipments200ResponseDataInnerOriginToJSONTyped,
+} from './ListShipments200ResponseDataInnerOrigin';
+import type { ListShipments200ResponseDataInnerShippingRule } from './ListShipments200ResponseDataInnerShippingRule';
+import {
+    ListShipments200ResponseDataInnerShippingRuleFromJSON,
+    ListShipments200ResponseDataInnerShippingRuleFromJSONTyped,
+    ListShipments200ResponseDataInnerShippingRuleToJSON,
+    ListShipments200ResponseDataInnerShippingRuleToJSONTyped,
+} from './ListShipments200ResponseDataInnerShippingRule';
+import type { ListShipments200ResponseDataInnerDestination } from './ListShipments200ResponseDataInnerDestination';
+import {
+    ListShipments200ResponseDataInnerDestinationFromJSON,
+    ListShipments200ResponseDataInnerDestinationFromJSONTyped,
+    ListShipments200ResponseDataInnerDestinationToJSON,
+    ListShipments200ResponseDataInnerDestinationToJSONTyped,
+} from './ListShipments200ResponseDataInnerDestination';
 
 /**
  * 
@@ -65,6 +86,12 @@ export interface ListShipments200ResponseDataInner {
      */
     status: ListShipments200ResponseDataInnerStatusEnum;
     /**
+     * The latest tracking status the carrier reported. Left out until the carrier reports one.
+     * @type {ListShipments200ResponseDataInnerTrackingStatusEnum}
+     * @memberof ListShipments200ResponseDataInner
+     */
+    trackingStatus?: ListShipments200ResponseDataInnerTrackingStatusEnum;
+    /**
      * Brand this record belongs to, or null when it is organization-wide
      * @type {string}
      * @memberof ListShipments200ResponseDataInner
@@ -76,6 +103,24 @@ export interface ListShipments200ResponseDataInner {
      * @memberof ListShipments200ResponseDataInner
      */
     address?: ListShipments200ResponseDataInnerAddress | null;
+    /**
+     * 
+     * @type {ListShipments200ResponseDataInnerOrigin}
+     * @memberof ListShipments200ResponseDataInner
+     */
+    origin: ListShipments200ResponseDataInnerOrigin | null;
+    /**
+     * 
+     * @type {ListShipments200ResponseDataInnerDestination}
+     * @memberof ListShipments200ResponseDataInner
+     */
+    destination: ListShipments200ResponseDataInnerDestination | null;
+    /**
+     * 
+     * @type {ListShipments200ResponseDataInnerShippingRule}
+     * @memberof ListShipments200ResponseDataInner
+     */
+    shippingRule: ListShipments200ResponseDataInnerShippingRule | null;
     /**
      * Timestamp when the shipment was created.
      * @type {string}
@@ -115,6 +160,22 @@ export const ListShipments200ResponseDataInnerStatusEnum = {
 } as const;
 export type ListShipments200ResponseDataInnerStatusEnum = typeof ListShipments200ResponseDataInnerStatusEnum[keyof typeof ListShipments200ResponseDataInnerStatusEnum];
 
+/**
+ * @export
+ */
+export const ListShipments200ResponseDataInnerTrackingStatusEnum = {
+    Created: 'created',
+    AwaitingPickup: 'awaiting_pickup',
+    PickedUp: 'picked_up',
+    InTransit: 'in_transit',
+    OutForDelivery: 'out_for_delivery',
+    ReadyForPickup: 'ready_for_pickup',
+    Delivered: 'delivered',
+    Returned: 'returned',
+    Exception: 'exception'
+} as const;
+export type ListShipments200ResponseDataInnerTrackingStatusEnum = typeof ListShipments200ResponseDataInnerTrackingStatusEnum[keyof typeof ListShipments200ResponseDataInnerTrackingStatusEnum];
+
 
 /**
  * Check if a given object implements the ListShipments200ResponseDataInner interface.
@@ -126,6 +187,9 @@ export function instanceOfListShipments200ResponseDataInner(value: object): valu
     if (!('carrierSettings' in value) || value['carrierSettings'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('brandId' in value) || value['brandId'] === undefined) return false;
+    if (!('origin' in value) || value['origin'] === undefined) return false;
+    if (!('destination' in value) || value['destination'] === undefined) return false;
+    if (!('shippingRule' in value) || value['shippingRule'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('updatedAt' in value) || value['updatedAt'] === undefined) return false;
     return true;
@@ -146,8 +210,12 @@ export function ListShipments200ResponseDataInnerFromJSONTyped(json: any, ignore
         'type': json['type'],
         'carrierSettings': ListShipments200ResponseDataInnerCarrierSettingsFromJSON(json['carrierSettings']),
         'status': json['status'],
+        'trackingStatus': json['trackingStatus'] == null ? undefined : json['trackingStatus'],
         'brandId': json['brandId'],
         'address': json['address'] === undefined ? undefined : json['address'] === null ? null : ListShipments200ResponseDataInnerAddressFromJSON(json['address']),
+        'origin': ListShipments200ResponseDataInnerOriginFromJSON(json['origin']),
+        'destination': ListShipments200ResponseDataInnerDestinationFromJSON(json['destination']),
+        'shippingRule': ListShipments200ResponseDataInnerShippingRuleFromJSON(json['shippingRule']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
     };
@@ -169,8 +237,12 @@ export function ListShipments200ResponseDataInnerToJSONTyped(value?: ListShipmen
         'type': value['type'],
         'carrierSettings': ListShipments200ResponseDataInnerCarrierSettingsToJSON(value['carrierSettings']),
         'status': value['status'],
+        'trackingStatus': value['trackingStatus'],
         'brandId': value['brandId'],
         'address': ListShipments200ResponseDataInnerAddressToJSON(value['address']),
+        'origin': ListShipments200ResponseDataInnerOriginToJSON(value['origin']),
+        'destination': ListShipments200ResponseDataInnerDestinationToJSON(value['destination']),
+        'shippingRule': ListShipments200ResponseDataInnerShippingRuleToJSON(value['shippingRule']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
     };

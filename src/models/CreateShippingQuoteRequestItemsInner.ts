@@ -61,6 +61,24 @@ export interface CreateShippingQuoteRequestItemsInner {
      * @memberof CreateShippingQuoteRequestItemsInner
      */
     variantId?: string | null;
+    /**
+     * Per-unit length in centimetres. 0 means unknown.
+     * @type {number}
+     * @memberof CreateShippingQuoteRequestItemsInner
+     */
+    lengthCm?: number;
+    /**
+     * Per-unit width in centimetres. 0 means unknown.
+     * @type {number}
+     * @memberof CreateShippingQuoteRequestItemsInner
+     */
+    widthCm?: number;
+    /**
+     * Per-unit height in centimetres. 0 means unknown.
+     * @type {number}
+     * @memberof CreateShippingQuoteRequestItemsInner
+     */
+    heightCm?: number;
 }
 
 /**
@@ -91,6 +109,9 @@ export function CreateShippingQuoteRequestItemsInnerFromJSONTyped(json: any, ign
         'price': json['price'],
         'productId': json['productId'] === undefined ? undefined : json['productId'] === null ? null : json['productId'],
         'variantId': json['variantId'] === undefined ? undefined : json['variantId'] === null ? null : json['variantId'],
+        'lengthCm': json['lengthCm'] == null ? undefined : json['lengthCm'],
+        'widthCm': json['widthCm'] == null ? undefined : json['widthCm'],
+        'heightCm': json['heightCm'] == null ? undefined : json['heightCm'],
     };
 }
 
@@ -112,6 +133,9 @@ export function CreateShippingQuoteRequestItemsInnerToJSONTyped(value?: CreateSh
         'price': value['price'],
         'productId': value['productId'],
         'variantId': value['variantId'],
+        'lengthCm': value['lengthCm'],
+        'widthCm': value['widthCm'],
+        'heightCm': value['heightCm'],
     };
 }
 

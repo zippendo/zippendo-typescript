@@ -26,6 +26,7 @@ Name | Type
 `maxOrderValue` | number
 `conditions` | [Array&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;](ListShippingRules200ResponseDataInnerConditionsInner.md)
 `availability` | [Array&lt;ListShippingRules200ResponseDataInnerAvailabilityInner&gt;](ListShippingRules200ResponseDataInnerAvailabilityInner.md)
+`productConditions` | [Array&lt;ListShippingRules200ResponseDataInnerProductConditionsInner&gt;](ListShippingRules200ResponseDataInnerProductConditionsInner.md)
 `generateProformaInvoice` | boolean
 `generateCommercialInvoice` | boolean
 `generatePackingList` | boolean
@@ -68,6 +69,7 @@ const example = {
   "maxOrderValue": 5000,
   "conditions": [{"type":"flatRate","shippingPrice":39,"currency":"DKK"}],
   "availability": [{"type":"products","match":"containsNone","skus":["SOFA-*"]}],
+  "productConditions": [{"type":"products","match":"containsAny","skus":["SOFA-*"],"shippingPrice":300,"currency":"DKK"}],
   "generateProformaInvoice": false,
   "generateCommercialInvoice": false,
   "generatePackingList": false,

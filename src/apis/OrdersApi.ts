@@ -71,6 +71,7 @@ export interface ListOrdersRequest {
     brandId?: string;
     brandScope?: ListOrdersBrandScopeEnum;
     status?: ListOrdersStatusEnum;
+    type?: ListOrdersTypeEnum;
     orderChannelId?: string;
     search?: string;
     filter?: string;
@@ -311,6 +312,10 @@ export class OrdersApi extends runtime.BaseAPI {
             queryParameters['status'] = requestParameters['status'];
         }
 
+        if (requestParameters['type'] != null) {
+            queryParameters['type'] = requestParameters['type'];
+        }
+
         if (requestParameters['orderChannelId'] != null) {
             queryParameters['orderChannelId'] = requestParameters['orderChannelId'];
         }
@@ -461,3 +466,11 @@ export const ListOrdersStatusEnum = {
     Cancelled: 'cancelled'
 } as const;
 export type ListOrdersStatusEnum = typeof ListOrdersStatusEnum[keyof typeof ListOrdersStatusEnum];
+/**
+ * @export
+ */
+export const ListOrdersTypeEnum = {
+    Sale: 'sale',
+    Return: 'return'
+} as const;
+export type ListOrdersTypeEnum = typeof ListOrdersTypeEnum[keyof typeof ListOrdersTypeEnum];

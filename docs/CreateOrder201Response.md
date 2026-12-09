@@ -17,6 +17,7 @@ Name | Type
 `totalAmount` | number
 `currency` | string
 `status` | string
+`type` | string
 `shippingRuleId` | string
 `notes` | string
 `externalData` | { [key: string]: any; }
@@ -43,6 +44,7 @@ const example = {
   "totalAmount": 1047,
   "currency": DKK,
   "status": processing,
+  "type": sale,
   "shippingRuleId": clz9k2f0a0002abcd5678ijkl,
   "notes": Leave at front desk,
   "externalData": null,

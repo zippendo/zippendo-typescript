@@ -34,6 +34,13 @@ import {
     ListOrders200ResponseDataInnerOrderChannelToJSON,
     ListOrders200ResponseDataInnerOrderChannelToJSONTyped,
 } from './ListOrders200ResponseDataInnerOrderChannel';
+import type { GetOrder200ResponseReturnOrdersInner } from './GetOrder200ResponseReturnOrdersInner';
+import {
+    GetOrder200ResponseReturnOrdersInnerFromJSON,
+    GetOrder200ResponseReturnOrdersInnerFromJSONTyped,
+    GetOrder200ResponseReturnOrdersInnerToJSON,
+    GetOrder200ResponseReturnOrdersInnerToJSONTyped,
+} from './GetOrder200ResponseReturnOrdersInner';
 import type { CreateOrder201ResponseShippingAddress } from './CreateOrder201ResponseShippingAddress';
 import {
     CreateOrder201ResponseShippingAddressFromJSON,
@@ -48,6 +55,13 @@ import {
     GetOrder200ResponseShipmentsInnerToJSON,
     GetOrder200ResponseShipmentsInnerToJSONTyped,
 } from './GetOrder200ResponseShipmentsInner';
+import type { GetOrder200ResponseReturnInfo } from './GetOrder200ResponseReturnInfo';
+import {
+    GetOrder200ResponseReturnInfoFromJSON,
+    GetOrder200ResponseReturnInfoFromJSONTyped,
+    GetOrder200ResponseReturnInfoToJSON,
+    GetOrder200ResponseReturnInfoToJSONTyped,
+} from './GetOrder200ResponseReturnInfo';
 
 /**
  * 
@@ -122,6 +136,12 @@ export interface GetOrder200Response {
      */
     status: GetOrder200ResponseStatusEnum;
     /**
+     * Whether the order is a sale or a return of one.
+     * @type {GetOrder200ResponseTypeEnum}
+     * @memberof GetOrder200Response
+     */
+    type?: GetOrder200ResponseTypeEnum;
+    /**
      * ID of the applied shipping rule.
      * @type {string}
      * @memberof GetOrder200Response
@@ -177,6 +197,18 @@ export interface GetOrder200Response {
     shippingRule?: GetOrder200ResponseShippingRule | null;
     /**
      * 
+     * @type {GetOrder200ResponseReturnInfo}
+     * @memberof GetOrder200Response
+     */
+    returnInfo?: GetOrder200ResponseReturnInfo | null;
+    /**
+     * Return orders made from this sale.
+     * @type {Array<GetOrder200ResponseReturnOrdersInner>}
+     * @memberof GetOrder200Response
+     */
+    returnOrders?: Array<GetOrder200ResponseReturnOrdersInner>;
+    /**
+     * 
      * @type {Array<GetOrder200ResponseShipmentsInner>}
      * @memberof GetOrder200Response
      */
@@ -196,6 +228,15 @@ export const GetOrder200ResponseStatusEnum = {
     Cancelled: 'cancelled'
 } as const;
 export type GetOrder200ResponseStatusEnum = typeof GetOrder200ResponseStatusEnum[keyof typeof GetOrder200ResponseStatusEnum];
+
+/**
+ * @export
+ */
+export const GetOrder200ResponseTypeEnum = {
+    Sale: 'sale',
+    Return: 'return'
+} as const;
+export type GetOrder200ResponseTypeEnum = typeof GetOrder200ResponseTypeEnum[keyof typeof GetOrder200ResponseTypeEnum];
 
 
 /**
@@ -236,6 +277,7 @@ export function GetOrder200ResponseFromJSONTyped(json: any, ignoreDiscriminator:
         'totalAmount': json['totalAmount'] === undefined ? undefined : json['totalAmount'] === null ? null : json['totalAmount'],
         'currency': json['currency'] === undefined ? undefined : json['currency'] === null ? null : json['currency'],
         'status': json['status'],
+        'type': json['type'] == null ? undefined : json['type'],
         'shippingRuleId': json['shippingRuleId'] === undefined ? undefined : json['shippingRuleId'] === null ? null : json['shippingRuleId'],
         'notes': json['notes'] === undefined ? undefined : json['notes'] === null ? null : json['notes'],
         'externalData': json['externalData'] === undefined ? undefined : json['externalData'] === null ? null : json['externalData'],
@@ -245,6 +287,8 @@ export function GetOrder200ResponseFromJSONTyped(json: any, ignoreDiscriminator:
         'updatedAt': json['updatedAt'],
         'orderChannel': ListOrders200ResponseDataInnerOrderChannelFromJSON(json['orderChannel']),
         'shippingRule': json['shippingRule'] === undefined ? undefined : json['shippingRule'] === null ? null : GetOrder200ResponseShippingRuleFromJSON(json['shippingRule']),
+        'returnInfo': json['returnInfo'] === undefined ? undefined : json['returnInfo'] === null ? null : GetOrder200ResponseReturnInfoFromJSON(json['returnInfo']),
+        'returnOrders': json['returnOrders'] == null ? undefined : ((json['returnOrders'] as Array<any>).map(GetOrder200ResponseReturnOrdersInnerFromJSON)),
         'shipments': ((json['shipments'] as Array<any>).map(GetOrder200ResponseShipmentsInnerFromJSON)),
     };
 }
@@ -271,6 +315,7 @@ export function GetOrder200ResponseToJSONTyped(value?: GetOrder200Response | nul
         'totalAmount': value['totalAmount'],
         'currency': value['currency'],
         'status': value['status'],
+        'type': value['type'],
         'shippingRuleId': value['shippingRuleId'],
         'notes': value['notes'],
         'externalData': value['externalData'],
@@ -280,6 +325,8 @@ export function GetOrder200ResponseToJSONTyped(value?: GetOrder200Response | nul
         'updatedAt': value['updatedAt'],
         'orderChannel': ListOrders200ResponseDataInnerOrderChannelToJSON(value['orderChannel']),
         'shippingRule': GetOrder200ResponseShippingRuleToJSON(value['shippingRule']),
+        'returnInfo': GetOrder200ResponseReturnInfoToJSON(value['returnInfo']),
+        'returnOrders': value['returnOrders'] == null ? undefined : ((value['returnOrders'] as Array<any>).map(GetOrder200ResponseReturnOrdersInnerToJSON)),
         'shipments': ((value['shipments'] as Array<any>).map(GetOrder200ResponseShipmentsInnerToJSON)),
     };
 }

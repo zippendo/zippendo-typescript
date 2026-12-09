@@ -11,6 +11,7 @@ Name | Type
 `customerName` | string
 `customerEmail` | string
 `status` | string
+`type` | string
 `brandId` | string
 `subtotalAmount` | number
 `totalAmount` | number
@@ -35,6 +36,7 @@ const example = {
   "customerName": Anna Jensen,
   "customerEmail": anna@example.dk,
   "status": processing,
+  "type": sale,
   "brandId": brnd_8f3kd92ld0,
   "subtotalAmount": 998,
   "totalAmount": 1047,

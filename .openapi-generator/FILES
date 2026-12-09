@@ -90,6 +90,12 @@ docs/GetBillingUsage200ResponseShipments.md
 docs/GetBillingUsage200ResponseZippyCredits.md
 docs/GetOrder200Response.md
 docs/GetOrder200ResponseOrderLinesInner.md
+docs/GetOrder200ResponseReturnInfo.md
+docs/GetOrder200ResponseReturnInfoFee.md
+docs/GetOrder200ResponseReturnInfoLinesInner.md
+docs/GetOrder200ResponseReturnInfoOriginalOrder.md
+docs/GetOrder200ResponseReturnInfoRefund.md
+docs/GetOrder200ResponseReturnOrdersInner.md
 docs/GetOrder200ResponseShipmentsInner.md
 docs/GetOrder200ResponseShipmentsInnerParcelsInner.md
 docs/GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner.md
@@ -302,6 +308,12 @@ src/models/GetBillingUsage200ResponseShipments.ts
 src/models/GetBillingUsage200ResponseZippyCredits.ts
 src/models/GetOrder200Response.ts
 src/models/GetOrder200ResponseOrderLinesInner.ts
+src/models/GetOrder200ResponseReturnInfo.ts
+src/models/GetOrder200ResponseReturnInfoFee.ts
+src/models/GetOrder200ResponseReturnInfoLinesInner.ts
+src/models/GetOrder200ResponseReturnInfoOriginalOrder.ts
+src/models/GetOrder200ResponseReturnInfoRefund.ts
+src/models/GetOrder200ResponseReturnOrdersInner.ts
 src/models/GetOrder200ResponseShipmentsInner.ts
 src/models/GetOrder200ResponseShipmentsInnerParcelsInner.ts
 src/models/GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner.ts

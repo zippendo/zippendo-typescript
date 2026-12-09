@@ -17,6 +17,7 @@ Name | Type
 `totalAmount` | number
 `currency` | string
 `status` | string
+`type` | string
 `shippingRuleId` | string
 `notes` | string
 `externalData` | { [key: string]: any; }
@@ -26,6 +27,8 @@ Name | Type
 `updatedAt` | string
 `orderChannel` | [ListOrders200ResponseDataInnerOrderChannel](ListOrders200ResponseDataInnerOrderChannel.md)
 `shippingRule` | [GetOrder200ResponseShippingRule](GetOrder200ResponseShippingRule.md)
+`returnInfo` | [GetOrder200ResponseReturnInfo](GetOrder200ResponseReturnInfo.md)
+`returnOrders` | [Array&lt;GetOrder200ResponseReturnOrdersInner&gt;](GetOrder200ResponseReturnOrdersInner.md)
 `shipments` | [Array&lt;GetOrder200ResponseShipmentsInner&gt;](GetOrder200ResponseShipmentsInner.md)
 
 ## Example
@@ -46,6 +49,7 @@ const example = {
   "totalAmount": 1047,
   "currency": DKK,
   "status": processing,
+  "type": sale,
   "shippingRuleId": clz9k2f0a0002abcd5678ijkl,
   "notes": Leave at front desk,
   "externalData": null,
@@ -55,6 +59,8 @@ const example = {
   "updatedAt": 2026-06-22T14:30:00.000Z,
   "orderChannel": null,
   "shippingRule": null,
+  "returnInfo": null,
+  "returnOrders": null,
   "shipments": null,
 } satisfies GetOrder200Response
 

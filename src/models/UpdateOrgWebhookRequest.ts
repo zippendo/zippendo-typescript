@@ -64,7 +64,13 @@ export const UpdateOrgWebhookRequestEventsEnum = {
     OrderCreated: 'order.created',
     OrderUpdated: 'order.updated',
     OrderCancelled: 'order.cancelled',
-    TrackingUpdated: 'tracking.updated'
+    TrackingUpdated: 'tracking.updated',
+    ReturnCreated: 'return.created',
+    ReturnApproved: 'return.approved',
+    ReturnRejected: 'return.rejected',
+    ReturnReceived: 'return.received',
+    ReturnRefunded: 'return.refunded',
+    ReturnRefundDue: 'return.refund_due'
 } as const;
 export type UpdateOrgWebhookRequestEventsEnum = typeof UpdateOrgWebhookRequestEventsEnum[keyof typeof UpdateOrgWebhookRequestEventsEnum];
 

@@ -72,6 +72,12 @@ export interface ListOrders200ResponseDataInner {
      */
     status: ListOrders200ResponseDataInnerStatusEnum;
     /**
+     * Whether the order is a sale or a return of one.
+     * @type {ListOrders200ResponseDataInnerTypeEnum}
+     * @memberof ListOrders200ResponseDataInner
+     */
+    type?: ListOrders200ResponseDataInnerTypeEnum;
+    /**
      * Brand this record belongs to, or null when it is organization-wide
      * @type {string}
      * @memberof ListOrders200ResponseDataInner
@@ -156,6 +162,15 @@ export type ListOrders200ResponseDataInnerStatusEnum = typeof ListOrders200Respo
 /**
  * @export
  */
+export const ListOrders200ResponseDataInnerTypeEnum = {
+    Sale: 'sale',
+    Return: 'return'
+} as const;
+export type ListOrders200ResponseDataInnerTypeEnum = typeof ListOrders200ResponseDataInnerTypeEnum[keyof typeof ListOrders200ResponseDataInnerTypeEnum];
+
+/**
+ * @export
+ */
 export const ListOrders200ResponseDataInnerTrackingStatusEnum = {
     Created: 'created',
     AwaitingPickup: 'awaiting_pickup',
@@ -202,6 +217,7 @@ export function ListOrders200ResponseDataInnerFromJSONTyped(json: any, ignoreDis
         'customerName': json['customerName'] === undefined ? undefined : json['customerName'] === null ? null : json['customerName'],
         'customerEmail': json['customerEmail'] === undefined ? undefined : json['customerEmail'] === null ? null : json['customerEmail'],
         'status': json['status'],
+        'type': json['type'] == null ? undefined : json['type'],
         'brandId': json['brandId'],
         'subtotalAmount': json['subtotalAmount'] === undefined ? undefined : json['subtotalAmount'] === null ? null : json['subtotalAmount'],
         'totalAmount': json['totalAmount'] === undefined ? undefined : json['totalAmount'] === null ? null : json['totalAmount'],
@@ -232,6 +248,7 @@ export function ListOrders200ResponseDataInnerToJSONTyped(value?: ListOrders200R
         'customerName': value['customerName'],
         'customerEmail': value['customerEmail'],
         'status': value['status'],
+        'type': value['type'],
         'brandId': value['brandId'],
         'subtotalAmount': value['subtotalAmount'],
         'totalAmount': value['totalAmount'],

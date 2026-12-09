@@ -98,7 +98,7 @@ example().catch(console.error);
 
 Disconnect carrier
 
-Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected.
+Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected, nor one a return method books with while a return made with that method waits for approval or for its return shipment.
 
 ### Example
 

@@ -101,6 +101,12 @@ export interface CreateOrder201Response {
      */
     status: CreateOrder201ResponseStatusEnum;
     /**
+     * Whether the order is a sale or a return of one.
+     * @type {CreateOrder201ResponseTypeEnum}
+     * @memberof CreateOrder201Response
+     */
+    type?: CreateOrder201ResponseTypeEnum;
+    /**
      * ID of the applied shipping rule.
      * @type {string}
      * @memberof CreateOrder201Response
@@ -158,6 +164,15 @@ export const CreateOrder201ResponseStatusEnum = {
 } as const;
 export type CreateOrder201ResponseStatusEnum = typeof CreateOrder201ResponseStatusEnum[keyof typeof CreateOrder201ResponseStatusEnum];
 
+/**
+ * @export
+ */
+export const CreateOrder201ResponseTypeEnum = {
+    Sale: 'sale',
+    Return: 'return'
+} as const;
+export type CreateOrder201ResponseTypeEnum = typeof CreateOrder201ResponseTypeEnum[keyof typeof CreateOrder201ResponseTypeEnum];
+
 
 /**
  * Check if a given object implements the CreateOrder201Response interface.
@@ -195,6 +210,7 @@ export function CreateOrder201ResponseFromJSONTyped(json: any, ignoreDiscriminat
         'totalAmount': json['totalAmount'] === undefined ? undefined : json['totalAmount'] === null ? null : json['totalAmount'],
         'currency': json['currency'] === undefined ? undefined : json['currency'] === null ? null : json['currency'],
         'status': json['status'],
+        'type': json['type'] == null ? undefined : json['type'],
         'shippingRuleId': json['shippingRuleId'] === undefined ? undefined : json['shippingRuleId'] === null ? null : json['shippingRuleId'],
         'notes': json['notes'] === undefined ? undefined : json['notes'] === null ? null : json['notes'],
         'externalData': json['externalData'] === undefined ? undefined : json['externalData'] === null ? null : json['externalData'],
@@ -227,6 +243,7 @@ export function CreateOrder201ResponseToJSONTyped(value?: CreateOrder201Response
         'totalAmount': value['totalAmount'],
         'currency': value['currency'],
         'status': value['status'],
+        'type': value['type'],
         'shippingRuleId': value['shippingRuleId'],
         'notes': value['notes'],
         'externalData': value['externalData'],

@@ -194,7 +194,7 @@ export class RulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Deletes a shipping rule belonging to the organization.
+     * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
      * Delete shipping rule
      */
     async deleteShippingRuleRaw(requestParameters: DeleteShippingRuleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteShippingRule200Response>> {
@@ -205,7 +205,7 @@ export class RulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Deletes a shipping rule belonging to the organization.
+     * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
      * Delete shipping rule
      */
     async deleteShippingRule(requestParameters: DeleteShippingRuleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteShippingRule200Response> {

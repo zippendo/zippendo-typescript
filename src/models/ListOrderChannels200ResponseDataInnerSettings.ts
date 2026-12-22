@@ -52,7 +52,7 @@ export interface ListOrderChannels200ResponseDataInnerSettings {
      */
     webhookSecretCreatedAt?: Date | null;
     /**
-     * WooCommerce store URL.
+     * Store URL of a WooCommerce or Magento channel.
      * @type {string}
      * @memberof ListOrderChannels200ResponseDataInnerSettings
      */
@@ -82,7 +82,7 @@ export interface ListOrderChannels200ResponseDataInnerSettings {
      */
     syncIntervalMinutes: number;
     /**
-     * Create a shipment automatically when an order arrives.
+     * Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
      * @type {boolean}
      * @memberof ListOrderChannels200ResponseDataInnerSettings
      */

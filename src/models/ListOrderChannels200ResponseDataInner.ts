@@ -127,7 +127,8 @@ export const ListOrderChannels200ResponseDataInnerTypeEnum = {
     Shopify: 'shopify',
     Woocommerce: 'woocommerce',
     Manual: 'manual',
-    Custom: 'custom'
+    Custom: 'custom',
+    Magento: 'magento'
 } as const;
 export type ListOrderChannels200ResponseDataInnerTypeEnum = typeof ListOrderChannels200ResponseDataInnerTypeEnum[keyof typeof ListOrderChannels200ResponseDataInnerTypeEnum];
 

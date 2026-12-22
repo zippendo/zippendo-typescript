@@ -34,7 +34,7 @@ export interface CreateOrderChannelRequestSettings {
      */
     useWebhooks?: boolean;
     /**
-     * WooCommerce store URL.
+     * Store URL of a WooCommerce or Magento channel.
      * @type {string}
      * @memberof CreateOrderChannelRequestSettings
      */
@@ -58,7 +58,7 @@ export interface CreateOrderChannelRequestSettings {
      */
     syncIntervalMinutes?: number;
     /**
-     * Create a shipment automatically when an order arrives.
+     * Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
      * @type {boolean}
      * @memberof CreateOrderChannelRequestSettings
      */

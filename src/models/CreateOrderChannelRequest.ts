@@ -34,7 +34,7 @@ export interface CreateOrderChannelRequest {
      */
     name: string;
     /**
-     * Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.
+     * Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.
      * @type {CreateOrderChannelRequestTypeEnum}
      * @memberof CreateOrderChannelRequest
      */

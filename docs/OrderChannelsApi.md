@@ -174,7 +174,7 @@ example().catch(console.error);
 
 Delete order channel
 
-Deletes an order channel and cascades deletion of its orders.
+Deletes an order channel and its orders, including the channel\&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
 
 ### Example
 
@@ -434,7 +434,7 @@ async function example() {
     brandId: brnd_8f3kd92ld0,
     // 'own' | 'shared' | 'both' | How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
     brandScope: own,
-    // 'shopify' | 'woocommerce' | 'manual' | 'custom' | Filter by channel type. (optional)
+    // 'shopify' | 'woocommerce' | 'manual' | 'custom' | 'magento' | Filter by channel type. (optional)
     type: shopify,
     // string | Filter by enabled state. (optional)
     enabled: true,
@@ -464,7 +464,7 @@ example().catch(console.error);
 | **limit** | `number` | Items per page (max 100) | [Optional] [Defaults to `20`] |
 | **brandId** | `string` | Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. | [Optional] [Defaults to `undefined`] |
 | **brandScope** | `own`, `shared`, `both` | How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. | [Optional] [Defaults to `undefined`] [Enum: own, shared, both] |
-| **type** | `shopify`, `woocommerce`, `manual`, `custom` | Filter by channel type. | [Optional] [Defaults to `undefined`] [Enum: shopify, woocommerce, manual, custom] |
+| **type** | `shopify`, `woocommerce`, `manual`, `custom`, `magento` | Filter by channel type. | [Optional] [Defaults to `undefined`] [Enum: shopify, woocommerce, manual, custom, magento] |
 | **enabled** | `string` | Filter by enabled state. | [Optional] [Defaults to `undefined`] |
 | **search** | `string` | Search by channel name. | [Optional] [Defaults to `undefined`] |
 

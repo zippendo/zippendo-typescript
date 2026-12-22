@@ -283,7 +283,7 @@ export class OrderChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Deletes an order channel and cascades deletion of its orders.
+     * Deletes an order channel and its orders, including the channel\'s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
      * Delete order channel
      */
     async deleteOrderChannelRaw(requestParameters: DeleteOrderChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RevokeApiToken200Response>> {
@@ -294,7 +294,7 @@ export class OrderChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Deletes an order channel and cascades deletion of its orders.
+     * Deletes an order channel and its orders, including the channel\'s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
      * Delete order channel
      */
     async deleteOrderChannel(requestParameters: DeleteOrderChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RevokeApiToken200Response> {
@@ -665,6 +665,7 @@ export const ListOrderChannelsTypeEnum = {
     Shopify: 'shopify',
     Woocommerce: 'woocommerce',
     Manual: 'manual',
-    Custom: 'custom'
+    Custom: 'custom',
+    Magento: 'magento'
 } as const;
 export type ListOrderChannelsTypeEnum = typeof ListOrderChannelsTypeEnum[keyof typeof ListOrderChannelsTypeEnum];

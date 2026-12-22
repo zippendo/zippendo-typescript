@@ -218,6 +218,7 @@ export const SendShipment422ResponseCodeEnum = {
     ShopifyPendingInstallExpired: 'SHOPIFY_PENDING_INSTALL_EXPIRED',
     ShopAlreadyConnected: 'SHOP_ALREADY_CONNECTED',
     ShopClaimedByAnotherOrg: 'SHOP_CLAIMED_BY_ANOTHER_ORG',
+    MagentoConnectFailed: 'MAGENTO_CONNECT_FAILED',
     WoocommerceConnectFailed: 'WOOCOMMERCE_CONNECT_FAILED',
     WoocommerceAuthStateInvalid: 'WOOCOMMERCE_AUTH_STATE_INVALID',
     CheckoutTokenInvalid: 'CHECKOUT_TOKEN_INVALID',

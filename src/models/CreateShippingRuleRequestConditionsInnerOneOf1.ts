@@ -26,7 +26,7 @@ export interface CreateShippingRuleRequestConditionsInnerOneOf1 {
      */
     type: CreateShippingRuleRequestConditionsInnerOneOf1TypeEnum;
     /**
-     * Whether to compare against subtotal (before discounts) or total (after discounts)
+     * Which cart value the condition compares. `subtotal` is the sum of item price × quantity; `total` is the `totalPriceCents` sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.
      * @type {CreateShippingRuleRequestConditionsInnerOneOf1PriceTypeEnum}
      * @memberof CreateShippingRuleRequestConditionsInnerOneOf1
      */
